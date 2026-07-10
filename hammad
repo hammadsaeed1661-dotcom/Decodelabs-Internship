@@ -1,0 +1,49 @@
+def start_chatbot():
+    print("=====================================================")
+    print("DecodeLabs AI Logic Engine - Project 1 Chatbot")
+    print("Status: Active | Control Flow Guardrails: Online")
+    print("Type 'exit', 'quit', or 'bye' to end the conversation.")
+    print("=====================================================\n")
+    
+    
+    knowledge_base = {
+        "hello": "Hello there! Welcome to DecodeLabs. How can I assist your AI engineering journey today?",
+        "hi": "Hi student! Ready to write some deterministic logic today?",
+        "hey": "Hey! Hope you are having a wonderful day. What are we building?",
+        "what is your purpose": "I am a deterministic, rule-based AI control layer designed to handle safe user interactions.",
+        "who created you": "I was built as part of the DecodeLabs Industrial Training Program Batch 2026.",
+        "help": "You can ask me about my purpose, who created me, greet me, or type 'exit' to quit."
+    }
+
+    while True:
+        try:
+          
+            raw_input = input("You: ")
+            
+           
+            clean_input = raw_input.lower().strip()
+            
+            
+            if clean_input in ['exit', 'quit', 'bye']:
+                print("Chatbot: Goodbye! Keep mastering the logic engine. Verification complete.")
+                break
+                
+           
+            if not clean_input:
+                continue
+                
+            
+            if clean_input in knowledge_base:
+                response = knowledge_base[clean_input]
+                print(f"Chatbot: {response}\n")
+            else:
+                
+                print("Chatbot: I'm sorry, I don't have a specific rule defined for that input yet.")
+                print("Tip: Expand my vocabulary or structure nested conditions to make me smarter!\n")
+                
+        except (KeyboardInterrupt, SystemExit):
+            print("\nChatbot: Program interrupted safely. Goodbye!")
+            break
+
+if __name__ == "__main__":
+    start_chatbot()
